@@ -39,7 +39,9 @@ const ALL=[
 ['makeup','메이크업 스타일 테스트','나에게 딱 맞는 메이크업'],
 ['idol','아이돌 포지션 테스트','내가 아이돌이라면?'],
 ['drama','드라마 캐릭터 테스트','로맨스 드라마 속 나는?'],
-['lovecell','연애 세포 지수 테스트','내 연애 세포는 살아 있을까?']
+['lovecell','연애 세포 지수 테스트','내 연애 세포는 살아 있을까?'],
+['music','음악 취향 테스트','나를 닮은 음악 장르'],
+['wedding','웨딩 스타일 테스트','내가 꿈꾸는 결혼식']
 ];
 const T=window.TEST, R=T.results, RK=Object.fromEntries(R.map(r=>[r.k,r]));
 const $=id=>document.getElementById(id);
