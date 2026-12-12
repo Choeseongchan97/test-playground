@@ -63,3 +63,11 @@ button:focus-visible,a:focus-visible{outline:3px solid var(--acc);outline-offset
 .fine{font-size:13px;color:var(--soft);text-align:center;margin-top:24px}
 .toast{position:fixed;left:50%;bottom:24px;transform:translate(-50%,120px);background:var(--ink);color:var(--bg);padding:12px 22px;border-radius:999px;font-family:Jua;transition:transform .3s;z-index:9}.toast.on{transform:translate(-50%,0)}
 @media(max-width:720px){.rhero{grid-template-columns:1fr}.rpic svg{width:min(66%,250px)}.rtxt{padding:22px 20px}.info div{grid-template-columns:1fr;gap:2px}}
+.pick{display:grid;grid-template-columns:repeat(auto-fill,minmax(200px,1fr));gap:14px;margin-top:14px}
+.pick article{border:2px solid var(--line);border-radius:22px;background:var(--card);padding:14px;display:grid;gap:8px;align-content:start}
+.pick .thumb{height:84px;border-radius:16px;border:2px solid var(--line);display:grid;place-items:center}
+.pick .thumb span{font:15px Jua;background:#fffc;color:#3b2a22;padding:3px 12px;border-radius:999px}
+.pick b{font-size:19px}.pick p{margin:0;font-size:14.5px;color:var(--soft)}
+.pick a,.pick span.soon{display:grid;place-items:center;min-height:46px;border-radius:999px;border:2.5px solid var(--line);font-family:Jua;font-size:16px;text-decoration:none;color:#fff;background:var(--acc)}
+.pick span.soon{background:var(--bg);color:var(--soft);border-style:dashed}
+.disc{font-size:13px;color:var(--soft);margin-top:12px;text-align:center}

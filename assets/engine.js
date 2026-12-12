@@ -16,7 +16,12 @@ const ALL=[
 ['flower','나를 닮은 꽃 테스트','내 마음에 피어난 꽃 찾기'],
 ['planet','어울리는 행성 테스트','수성부터 해왕성까지'],
 ['dessert','나를 디저트로 표현하면?','달콤한 나의 성격 찾기'],
-['past','나의 전생 테스트','전생에 나는 누구였을까?']
+['past','나의 전생 테스트','전생에 나는 누구였을까?'],
+['lip','립 컬러 테스트','나에게 딱 맞는 립 컬러'],
+['nail','네일 테스트','내 손끝에 어울리는 네일'],
+['fashion','패션 스타일 테스트','12가지 스타일 중 나는?'],
+['body','골격 진단 테스트','웨이브·스트레이트·내추럴'],
+['cafe','카페 메뉴 테스트','나를 닮은 커피 한 잔']
 ];
 const T=window.TEST, R=T.results, RK=Object.fromEntries(R.map(r=>[r.k,r]));
 const $=id=>document.getElementById(id);
@@ -60,7 +65,7 @@ document.body.innerHTML=`
 <div class="qcard" id="qcard"><h2 id="qtext"></h2><div class="opts" id="opts"></div></div></div></section>
 <section class="screen" id="wait"><div class="wait"><div>${chr(RK[T.cover[0]])}<h2>${esc(T.wait||'결과를 찾는 중…')}</h2></div></div></section>
 <section class="screen" id="result"><div class="top"><a href="../">테스트 놀이터</a><span>${esc(T.tag)}</span></div>
-<div class="res"><div class="rhero" id="rhero"></div><div class="info" id="info"></div>
+<div class="res"><div class="rhero" id="rhero"></div><div class="info" id="info"></div><div class="sec" id="picksec" hidden><h3 id="pktitle">찰떡 추천템</h3><div class="pick" id="pick"></div><p class="disc">이 페이지의 상품 링크는 쿠팡 파트너스 등 제휴 마케팅 활동의 일환으로, 링크를 통해 구매하면 운영자가 일정 수수료를 받을 수 있어요. 구매하는 분이 내는 가격은 같아요.</p></div>
 <div class="acts"><button class="btn" id="mkcard">결과 카드 만들기</button><button class="btn ghost" id="copy">결과 복사하기</button><button class="btn ghost" id="again">다시 하기</button></div>
 <div class="shot" id="shot" hidden><p>이미지를 꾹 눌러 저장하고 친구에게 공유해 보세요</p><img id="shotimg" alt="결과 카드"></div>
 <div class="sec"><h3>다른 결과 구경하기</h3><div class="all" id="all"></div></div>
@@ -98,10 +103,17 @@ function renderR(k){
  $('rhero').innerHTML=`<div class="rpic">${chr(r)}</div><div class="rtxt"><small>${esc(T.lead)}</small><h2>${esc(r.n)}</h2><div class="sub">${esc(r.sub||'')}</div><q>${esc(r.line)}</q><p>${esc(r.desc)}</p><div class="kw">${r.kw.map(w=>`<span>#${esc(w)}</span>`).join('')}</div></div>`;
  const ax=T.axes&&axisCnt&&axisCnt._mine===r.k?T.axes.map(([a,b])=>{const x=axisCnt[a]||0,y=axisCnt[b]||0,p=Math.round(x/(x+y||1)*100);return [`${a} / ${b}`,`${T.axisName[a]} ${p}% · ${T.axisName[b]} ${100-p}%`]}):[];
  $('info').innerHTML=[...(r.info||[]),...ax].map(([a,b])=>`<div><b>${esc(a)}</b><span>${esc(b)}</span></div>`).join('');
+ renderPicks(r);
  $('all').innerHTML=R.map(o=>`<button data-k="${o.k}" ${o===r?'aria-current="true"':''}>${chr(o)}${esc(o.n)}</button>`).join('');
  $('shot').hidden=true;
 }
 $('all').addEventListener('click',e=>{const b=e.target.closest('button');if(b){renderR(b.dataset.k);$('rhero').scrollIntoView({behavior:'smooth'})}});
+function renderPicks(r){
+ const ps=r.picks||[],L=window.LINKS||{};
+ $('picksec').hidden=!ps.length;if(!ps.length)return;
+ $('pktitle').textContent=`${r.n}에게 ${T.pickTitle||'찰떡 추천템'}`;
+ $('pick').innerHTML=ps.map((p,i)=>{const u=L[`${T.id}.${r.k}.${i}`]||p.url||'';return `<article><div class="thumb" style="background:${p.c||r.t||T.tint}"><span>${esc(p.t)}</span></div><b class="j">${esc(p.n)}</b><p>${esc(p.w)}</p>${u?`<a href="${esc(u)}" target="_blank" rel="noopener sponsored">최저가 보러 가기</a>`:'<span class="soon">링크 준비 중</span>'}</article>`}).join('');
+}
 function toast(m){const t=$('toast');t.textContent=m;t.classList.add('on');clearTimeout(toast.h);toast.h=setTimeout(()=>t.classList.remove('on'),1800)}
 $('copy').onclick=async()=>{
  const r=cur,txt=`${T.title} 결과\n${T.lead} 「${r.n}」${r.sub?' · '+r.sub:''}\n"${r.line}"\n#${r.kw.join(' #')}\n— 테스트 놀이터`;
