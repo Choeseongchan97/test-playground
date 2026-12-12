@@ -25,7 +25,11 @@ const ALL=[
 ['skin','피부 타입 테스트','건성·지성·복합성·수부지·민감성'],
 ['animal','동물상 테스트','강아지상? 고양이상? 여우상?'],
 ['ideal','이상형 테스트','내가 끌리는 사람은?'],
-['friend','우정 스타일 테스트','친구들 사이에서 나는?']
+['friend','우정 스타일 테스트','친구들 사이에서 나는?'],
+['hair','헤어 스타일 테스트','나에게 어울리는 머리'],
+['bag','가방 테스트','내 라이프스타일에 맞는 가방'],
+['healing','힐링 방법 테스트','지친 나에게 필요한 힐링'],
+['fortune','오늘의 행운 카드','카드 한 장으로 보는 오늘의 운세']
 ];
 const T=window.TEST, R=T.results, RK=Object.fromEntries(R.map(r=>[r.k,r]));
 const $=id=>document.getElementById(id);
@@ -96,7 +100,7 @@ $('start').onclick=restart;$('again').onclick=restart;
 let axisCnt=null;
 function finish(){
  const s={};let best=null;
- picks.forEach(ks=>[].concat(ks).forEach(k=>{s[k]=(s[k]||0)+1;if(!best||s[k]>=s[best])best=k}));
+ picks.forEach(ks=>[].concat(ks).forEach(k=>{if(k==='*')k=R[Math.floor(Math.random()*R.length)].k;s[k]=(s[k]||0)+1;if(!best||s[k]>=s[best])best=k}));
  if(T.axes){axisCnt=s;axisCnt._mine=best=T.axes.map(([a,b])=>(s[a]||0)>=(s[b]||0)?a:b).join('')}
  show('wait');setTimeout(()=>{renderR(best);show('result')},1400);
 }
