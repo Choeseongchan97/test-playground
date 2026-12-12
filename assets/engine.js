@@ -8,7 +8,15 @@ const ALL=[
 ['interior','인테리어 취향 테스트','내 마음이 머무는 공간 스타일'],
 ['perfume','향수 취향 테스트','나에게 어울리는 향 계열'],
 ['gem','보석 성향 테스트','내 영혼을 닮은 보석'],
-['travel','여행지 취향 테스트','지금 나에게 어울리는 여행지']
+['travel','여행지 취향 테스트','지금 나에게 어울리는 여행지'],
+['mbti','16가지 성격유형 테스트','질문 12개로 알아보는 4글자 유형'],
+['blood','혈액형 성격 테스트','내 성격은 무슨 혈액형 같을까?'],
+['age','정신연령 테스트','내 마음은 몇 살일까?'],
+['love','연애 스타일 테스트','나는 어떤 연인일까?'],
+['flower','나를 닮은 꽃 테스트','내 마음에 피어난 꽃 찾기'],
+['planet','어울리는 행성 테스트','수성부터 해왕성까지'],
+['dessert','나를 디저트로 표현하면?','달콤한 나의 성격 찾기'],
+['past','나의 전생 테스트','전생에 나는 누구였을까?']
 ];
 const T=window.TEST, R=T.results, RK=Object.fromEntries(R.map(r=>[r.k,r]));
 const $=id=>document.getElementById(id);
@@ -76,9 +84,11 @@ $('opts').addEventListener('click',e=>{const b=e.target.closest('.opt');if(!b)re
 $('back').onclick=()=>{if(i>0){i--;renderQ()}};
 const restart=()=>{i=0;picks=[];renderQ();show('quiz')};
 $('start').onclick=restart;$('again').onclick=restart;
+let axisCnt=null;
 function finish(){
  const s={};let best=null;
  picks.forEach(ks=>[].concat(ks).forEach(k=>{s[k]=(s[k]||0)+1;if(!best||s[k]>=s[best])best=k}));
+ if(T.axes){axisCnt=s;axisCnt._mine=best=T.axes.map(([a,b])=>(s[a]||0)>=(s[b]||0)?a:b).join('')}
  show('wait');setTimeout(()=>{renderR(best);show('result')},1400);
 }
 let cur=null;
@@ -86,7 +96,8 @@ function renderR(k){
  cur=RK[k];const r=cur,res=$('result').style;
  res.setProperty('--rt',r.t||T.tint);res.setProperty('--rc',r.c&&lum(r.c)<160&&lum(r.c)>60?r.c:T.acc);
  $('rhero').innerHTML=`<div class="rpic">${chr(r)}</div><div class="rtxt"><small>${esc(T.lead)}</small><h2>${esc(r.n)}</h2><div class="sub">${esc(r.sub||'')}</div><q>${esc(r.line)}</q><p>${esc(r.desc)}</p><div class="kw">${r.kw.map(w=>`<span>#${esc(w)}</span>`).join('')}</div></div>`;
- $('info').innerHTML=(r.info||[]).map(([a,b])=>`<div><b>${esc(a)}</b><span>${esc(b)}</span></div>`).join('');
+ const ax=T.axes&&axisCnt&&axisCnt._mine===r.k?T.axes.map(([a,b])=>{const x=axisCnt[a]||0,y=axisCnt[b]||0,p=Math.round(x/(x+y||1)*100);return [`${a} / ${b}`,`${T.axisName[a]} ${p}% · ${T.axisName[b]} ${100-p}%`]}):[];
+ $('info').innerHTML=[...(r.info||[]),...ax].map(([a,b])=>`<div><b>${esc(a)}</b><span>${esc(b)}</span></div>`).join('');
  $('all').innerHTML=R.map(o=>`<button data-k="${o.k}" ${o===r?'aria-current="true"':''}>${chr(o)}${esc(o.n)}</button>`).join('');
  $('shot').hidden=true;
 }
