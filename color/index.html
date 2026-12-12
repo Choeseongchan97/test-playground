@@ -1,0 +1,356 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>퍼스널컬러 고양이 테스트 | 테스트 놀이터</title>
+<meta name="description" content="질문 7개로 알아보는 봄웜·여름쿨·가을웜·겨울쿨 퍼스널컬러 자가진단. 어울리는 색, 메이크업, 코디까지.">
+<meta name="claude:search" content="질문 7개에 답하면 봄웜, 여름쿨, 가을웜, 겨울쿨 중 내 퍼스널컬러를 계절 고양이 캐릭터로 알려주는 취향 테스트 페이지다. 결과에서 어울리는 색과 피해야 할 색을 눌러 고양이 목도리 색을 바꿔 볼 수 있고, 메이크업과 코디 팁, 공유용 결과 카드가 나온다. 결과마다 톤에 맞는 립, 블러셔, 섀도, 하이라이터 추천 칸이 있다. 퍼스널컬러 자가진단, 웜톤 쿨톤 테스트와 비슷하다.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Jua&family=Gowun+Dodum&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#fff5ee,#241a1d);--ink:light-dark(#3d2a2e,#fbecee);--soft:light-dark(#86686d,#cdb0b5);--card:light-dark(#fffdfb,#33262a);--accent:#ff7a8a;--line:light-dark(#3d2a2e,#fbecee);--tint:light-dark(#ffe3d6,#4a3036)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.6 "Gowun Dodum",system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3,b.j{font-family:Jua,"Gowun Dodum",sans-serif;font-weight:400;line-height:1.1;margin:0}
+button{font:inherit;color:inherit;cursor:pointer;border:0;background:none}
+button:focus-visible{outline:3px solid var(--accent);outline-offset:3px}
+.btn{font-family:Jua,sans-serif;font-size:20px;min-height:56px;padding:12px 28px;border-radius:999px;background:var(--accent);color:#fff;border:3px solid var(--line);box-shadow:0 5px 0 var(--line);transition:transform .12s,box-shadow .12s}
+.btn:active{transform:translateY(4px);box-shadow:0 1px 0 var(--line)}.btn.ghost{background:var(--card);color:var(--ink)}
+.screen{display:none;min-height:100svh}.screen.on{display:block}
+@keyframes bob{50%{transform:translateY(-7px)}}@keyframes pop{from{transform:scale(.7);opacity:0}}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<style>
+.top{display:flex;justify-content:space-between;align-items:center;max-width:1100px;margin:0 auto;padding:16px 20px;font-family:Jua;font-size:19px}
+.top span{font-family:"Gowun Dodum";font-size:14px;color:var(--soft)}
+.hero{max-width:1100px;margin:0 auto;padding:8px 20px 44px;text-align:center}
+.quad{max-width:640px;margin:0 auto;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));border:3px solid var(--line);border-radius:36px;overflow:hidden}
+.quad div{aspect-ratio:1.15;display:grid;place-items:center;position:relative;padding:8% 14% 0}
+.quad svg{width:100%;animation:bob 2.8s ease-in-out infinite}.quad div:nth-child(2n) svg{animation-delay:-1.4s}
+.quad i{position:absolute;left:12px;top:10px;font:15px Jua;font-style:normal;color:#3d2a2e;background:#fff9;padding:2px 10px;border-radius:999px}
+.hero h1{font-size:clamp(36px,8.5vw,58px);margin-top:26px}
+.hero h1 em{font-style:normal;background:linear-gradient(90deg,#ff9f80,#c7b8ea,#d6a228,#1f3fa8);-webkit-background-clip:text;background-clip:text;color:transparent}
+.hero p{color:var(--soft);margin:12px auto 26px;max-width:30em}
+.meta{display:flex;gap:10px;justify-content:center;flex-wrap:wrap;margin-top:18px;font-size:14px;color:var(--soft)}
+.meta span{background:var(--card);border:2px solid var(--line);padding:4px 12px;border-radius:999px}
+</style>
+<section class="screen on" id="home">
+  <div class="top"><a href="../" style="color:inherit;text-decoration:none">테스트 놀이터</a><span>취향 테스트</span></div>
+  <div class="hero">
+    <div class="quad" id="quad"></div>
+    <h1>나의 <em>퍼스널컬러</em><br>고양이는?</h1>
+    <p>봄의 햇살, 여름의 바람, 가을의 단풍, 겨울의 별빛. 질문 7개로 나에게 어울리는 계절빛 고양이와 찰떡 컬러를 찾아보세요.</p>
+    <button class="btn" id="start">테스트 시작하기</button>
+    <div class="meta"><span>질문 7개</span><span>약 1분</span><span>컬러 팔레트 · 메이크업 · 코디</span></div>
+  </div>
+</section>
+
+<style>
+.quiz{max-width:640px;margin:0 auto;padding:20px 20px 40px}
+.bar{display:flex;gap:6px}.bar i{flex:1;height:12px;border-radius:999px;border:2px solid var(--line);background:var(--card);transition:background .3s}
+.bar i.on{background:var(--accent)}
+.qhead{display:flex;justify-content:space-between;align-items:center;margin:12px 0;font-family:Jua;color:var(--soft)}
+.qhead button{font-size:15px;min-height:44px;padding:0 6px}
+.qcard{background:var(--card);border:3px solid var(--line);border-radius:28px;padding:28px 20px 22px;text-align:center;box-shadow:0 6px 0 var(--line)}
+.qcard h2{font-size:clamp(24px,6vw,30px)}
+.opts{display:grid;gap:12px;margin-top:20px}
+.opt{min-height:62px;padding:12px 16px;border-radius:18px;border:3px solid var(--line);background:var(--bg);text-align:left;font-size:16.5px;display:flex;gap:14px;align-items:center;transition:transform .1s,background .15s}
+.opt:hover{background:var(--tint)}.opt:active{transform:scale(.98)}
+.opt i{width:34px;height:34px;flex:none;border-radius:50%;border:2px solid var(--line)}
+.fade{animation:pop .3s ease-out}
+.note{font-size:14px;color:var(--soft);text-align:center;margin-top:14px}
+</style>
+<section class="screen" id="quiz">
+  <div class="quiz">
+    <div class="bar" id="bar"></div>
+    <div class="qhead"><button id="back">← 이전</button><span id="qnum"></span></div>
+    <div class="qcard" id="qcard"><h2 id="qtext"></h2><div class="opts" id="opts"></div></div>
+    <p class="note">거울 앞에서, 자연광 아래에서 고르면 더 정확해요</p>
+  </div>
+</section>
+
+<style>
+.loading{display:grid;place-items:center;text-align:center;min-height:100svh;padding:20px}
+.loading .dots{display:flex;gap:10px;justify-content:center}
+.loading .dots i{width:46px;height:46px;border-radius:50%;border:3px solid var(--line);animation:bob 1s ease-in-out infinite}
+.loading h2{font-size:26px;margin-top:20px}
+</style>
+<section class="screen" id="wait"><div class="loading"><div><div class="dots"><i style="background:#ff9f80"></i><i style="background:#c7b8ea;animation-delay:-.25s"></i><i style="background:#d6a228;animation-delay:-.5s"></i><i style="background:#1f3fa8;animation-delay:-.75s"></i></div><h2>계절빛을 비춰보는 중…</h2></div></div></section>
+
+<style>
+#result{background:var(--sbg)}
+.res{max-width:1000px;margin:0 auto;padding:8px 20px 48px}
+.rhero{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.15fr);border:3px solid var(--line);border-radius:36px;overflow:hidden;background:var(--card);box-shadow:0 8px 0 var(--line)}
+.rpic{background:var(--sc);display:grid;place-items:center;padding:24px;position:relative}
+.rpic svg{width:min(100%,320px);animation:pop .5s ease-out}
+.rpic small{position:absolute;bottom:12px;left:0;right:0;text-align:center;font:15px Jua;color:#3d2a2e}
+.rtxt{padding:28px 26px}
+.rtxt>small{font-family:Jua;color:var(--soft);font-size:16px}
+.rtxt h2{font-size:clamp(42px,8vw,58px);margin:4px 0 6px}
+.rtxt h2 span{font-size:.42em;color:var(--soft);margin-left:6px}
+.rtxt q{display:block;font-family:Jua;font-size:20px;color:var(--sa);margin:6px 0 12px}
+.kw{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}.kw span{border:2px solid var(--line);border-radius:999px;padding:3px 12px;font-size:15px;background:var(--sbg)}
+.mix{margin-top:18px}.mix div{display:flex;align-items:center;gap:10px;font-size:14px;margin-top:6px}
+.mix b{width:34px;font-weight:400}.mix p{flex:1;height:14px;border-radius:999px;border:2px solid var(--line);margin:0;overflow:hidden;background:var(--bg)}.mix p i{display:block;height:100%}
+.mix em{font-style:normal;width:38px;text-align:right}
+@media(max-width:720px){.rhero{grid-template-columns:1fr}.rpic svg{width:min(68%,260px)}.rtxt{padding:22px 20px}}
+</style>
+<style>
+.sec{margin-top:26px;background:var(--card);border:3px solid var(--line);border-radius:30px;padding:24px 22px}
+.sec h3{font-size:26px;margin-bottom:4px}.sec>p{color:var(--soft);margin:0 0 14px;font-size:15px}
+.sw{display:grid;grid-template-columns:repeat(auto-fill,minmax(96px,1fr));gap:12px}
+.sw button{display:grid;gap:6px;justify-items:center;font-size:14px;padding:6px;border-radius:18px}
+.sw button i{width:64px;height:64px;border-radius:50%;border:3px solid var(--line);box-shadow:0 4px 0 var(--line);transition:transform .15s}
+.sw button[aria-pressed=true] i{transform:scale(1.12)}
+.sw button[aria-pressed=true]{background:var(--sbg)}
+.avoid i{position:relative}.avoid i::after{content:"";position:absolute;inset:-3px;border-radius:50%;background:linear-gradient(45deg,transparent 46%,#e0485a 46% 54%,transparent 54%)}
+.try{display:grid;grid-template-columns:120px minmax(0,1fr);gap:16px;align-items:center;margin-top:18px;background:var(--sbg);border-radius:22px;padding:12px 16px}
+.try svg{width:120px}.try b{font-size:22px;display:block}
+.grid2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
+.row{border:2px solid var(--line);border-radius:18px;padding:12px 14px;background:var(--bg)}
+.row b{font-size:18px;display:block;margin-bottom:6px}
+.chips{display:flex;flex-wrap:wrap;gap:6px}.chips span{display:inline-flex;align-items:center;gap:6px;font-size:15px;background:var(--card);border:1.5px solid var(--line);border-radius:999px;padding:2px 10px 2px 4px}
+.chips span i{width:18px;height:18px;border-radius:50%;border:1.5px solid var(--line)}
+.look{list-style:none;padding:0;margin:0;display:grid;gap:10px}
+.look li{display:flex;gap:12px;align-items:center;border:2px solid var(--line);border-radius:18px;padding:10px 14px;background:var(--bg)}
+.look li span{display:flex;flex:none}.look li span i{width:28px;height:28px;border-radius:50%;border:2px solid var(--line);margin-left:-8px}.look li span i:first-child{margin-left:0}
+.tip{margin-top:14px;font-size:15px}.tip p{margin:6px 0}
+@media(max-width:600px){.grid2{grid-template-columns:1fr}.try{grid-template-columns:90px minmax(0,1fr)}.try svg{width:90px}.sw{grid-template-columns:repeat(3,minmax(0,1fr))}}
+</style>
+<style>
+.pick{display:grid;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:14px}
+.pick article{border:2px solid var(--line);border-radius:22px;background:var(--bg);padding:14px;display:grid;gap:8px;align-content:start}
+.pick .thumb{height:96px;border-radius:16px;border:2px solid var(--line);display:grid;place-items:center;background:var(--sbg)}
+.pick .thumb svg{height:76px}
+.pick small{color:var(--soft);font-size:13px}.pick b{font-size:19px}.pick p{margin:0;font-size:14.5px}
+.pick a,.pick span.soon{display:grid;place-items:center;min-height:46px;border-radius:999px;border:2.5px solid var(--line);font-family:Jua;font-size:16px;text-decoration:none;color:#fff;background:var(--sa)}
+.pick span.soon{background:var(--card);color:var(--soft);border-style:dashed}
+.disc{font-size:13px;color:var(--soft);margin-top:12px;background:var(--bg);border-radius:12px;padding:8px 12px}
+.acts{display:flex;flex-wrap:wrap;gap:12px;justify-content:center;margin:30px 0 8px}
+.shot{text-align:center;margin-top:20px}.shot img{width:min(100%,360px);border:3px solid var(--line);border-radius:24px;display:block;margin:10px auto 0}.shot p{color:var(--soft);font-size:14px;margin:6px 0}
+.others{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;margin-top:12px}
+.others button{border:2px solid var(--line);border-radius:18px;padding:8px 4px;font-family:Jua;font-size:15px}
+.others svg{width:100%;max-width:84px;display:block;margin:0 auto}
+.others button[aria-current]{outline:3px solid var(--accent)}
+.fine{font-size:13px;color:var(--soft);text-align:center;margin-top:22px}
+.toast{position:fixed;left:50%;bottom:24px;transform:translate(-50%,120px);background:var(--ink);color:var(--bg);padding:12px 22px;border-radius:999px;font-family:Jua;transition:transform .3s;z-index:9}.toast.on{transform:translate(-50%,0)}
+</style>
+<section class="screen" id="result">
+  <div class="top"><a href="../" style="color:inherit;text-decoration:none">테스트 놀이터</a><span>퍼스널컬러 고양이</span></div>
+  <div class="res">
+    <div class="rhero" id="rhero"></div>
+    <div class="sec"><h3>나의 컬러 팔레트</h3><p>색을 누르면 고양이 목도리에 직접 대볼 수 있어요</p>
+      <div class="sw" id="good"></div>
+      <h3 style="font-size:20px;margin-top:22px">이 색은 조심해요</h3><p id="avoidtx"></p>
+      <div class="sw avoid" id="bad"></div>
+      <div class="try" id="try"></div>
+    </div>
+    <div class="sec"><h3>메이크업 가이드</h3><p id="mkline"></p><div class="grid2" id="mk"></div></div>
+    <div class="sec"><h3>찰떡 추천템</h3><p id="pkline"></p><div class="pick" id="pick"></div><p class="disc">이 페이지의 상품 링크는 제휴 마케팅 활동의 일환으로, 링크를 통해 구매하면 운영자가 일정 수수료를 받을 수 있어요. 구매하는 분이 내는 가격은 같아요.</p></div>
+    <div class="sec"><h3>추천 코디</h3><p id="fsline"></p><ul class="look" id="look"></ul><div class="tip" id="tip"></div></div>
+    <div class="acts">
+      <button class="btn" id="mkcard">결과 카드 만들기</button>
+      <button class="btn ghost" id="copy">결과 복사하기</button>
+      <button class="btn ghost" id="again">다시 하기</button>
+    </div>
+    <div class="shot" id="shot" hidden><p>이미지를 꾹 눌러 저장하고 친구에게 공유해 보세요</p><img id="shotimg" alt="퍼스널컬러 고양이 결과 카드"></div>
+    <div class="sec"><h3>다른 계절 고양이 구경하기</h3><div class="others" id="others"></div></div>
+    <p class="fine">재미로 보는 자가진단이에요. 정확한 퍼스널컬러는 전문 컬러 진단에서 확인해 보세요.</p>
+  </div>
+</section>
+<div class="toast" id="toast"></div>
+
+<script>
+{
+const S={
+spring:{n:'봄빛냥',en:'Spring Warm',ko:'봄웜',sc:'#ffd9c4',sbg:'light-dark(#fff1e8,#3a2622)',sa:'#f06a4f',body:'#ffc98a',d:'#f0a25a',eye:'#3d2a2e',
+ q:'오늘은 무슨 색으로 세상을 칠할까?',kw:['맑음','생기','사랑스러움','설렘'],
+ desc:'봄꽃처럼 생기 넘치고, 곁에 있는 사람을 웃게 만드는 고양이예요. 새로운 일 앞에서 제일 반짝이고, 밝고 사랑스러운 에너지가 가득해요.',
+ good:[['복숭아 코랄','#ff9f80'],['살구핑크','#ffb59a'],['민트그린','#a8e6cf'],['크림옐로','#fff1a8'],['아이보리','#fff8e7'],['샴페인베이지','#f1dcb8'],['골드','#d4a640'],['로즈골드','#e3a589']],
+ bad:[['그레이','#9a9a9a'],['블루그레이','#7d8ea3'],['버건디','#6d1f33']],
+ avoid:'회색빛이 도는 쿨톤은 봄빛냥의 생기를 가려버려요.',
+ mkl:'피치빛 광채 + 햇살 하이라이트가 포인트예요.',
+ mk:[['베이스',[['아이보리 베이지','#f6e2c8'],['라이트 웜 베이지','#ecd0ad']]],['블러셔',[['복숭아핑크','#ffb3a0'],['코랄오렌지','#ff8f6b']]],['아이섀도',[['코랄','#ff9a7e'],['라이트브라운','#b88a62'],['살구 베이지펄','#f3c9a8']]],['립',[['코랄핑크','#ff7f7f'],['피치오렌지','#ff9966'],['살구밀크','#f7b49a']]]],
+ fsl:'산뜻한 파스텔, 플라워 패턴, 리본, 반짝이는 액세서리',
+ look:[['코랄 핑크 원피스 + 베이지 가디건',['#ff9f80','#f1dcb8']],['살구색 리본 블라우스 + 아이보리 플리츠 스커트',['#ffb59a','#fff8e7']],['민트 그린 재킷 + 크림 톤 팬츠',['#a8e6cf','#fff1a8']]],
+ tip:['액세서리: 골드 링, 진주 귀걸이, 리본 핀, 화사한 스카프','"살구 + 민트 + 크림"이 봄의 대표 조합이에요','베이지를 중간 톤으로 두면 훨씬 자연스러워요']},
+summer:{n:'여름냥',en:'Summer Cool',ko:'여름쿨',sc:'#dcd6f5',sbg:'light-dark(#f3f1fc,#2a2638)',sa:'#8a6fd1',body:'#fbf8ff',d:'#dcd3f5',eye:'#4b5d86',
+ q:'잔잔한 물결 속에서도 빛은 반짝여요',kw:['청량함','우아함','섬세함','균형'],
+ desc:'조용하지만 존재감이 선명한 고양이예요. 감정이 풍부하고, 말보다 눈빛으로 마음을 나누며 곁에 있는 사람을 편안하게 만들어줘요.',
+ good:[['라벤더','#c7b8ea'],['소라블루','#a9d6ef'],['로즈핑크','#f2a7bd'],['아이스퍼플','#dcd3f5'],['페일그레이','#d9dbe0'],['소프트화이트','#f7f7fb'],['실버','#c0c4cc'],['화이트골드','#e6e2d3']],
+ bad:[['노랑','#ffd23f'],['오렌지','#ff8c2a'],['골드','#d4a640']],
+ avoid:'따뜻한 노랑·오렌지·골드 계열은 얼굴을 누렇게 보이게 해요.',
+ mkl:'맑고 투명하게, 하늘빛을 머금은 얼굴이 포인트예요.',
+ mk:[['베이스',[['핑크 아이보리','#f6dfdc'],['쿨 라이트 베이지','#ead6cf']]],['블러셔',[['로즈핑크','#f2a7bd'],['라벤더','#c7b8ea']]],['아이섀도',[['쿨핑크','#e9a9c0'],['모브','#b48aa6'],['그레이브라운','#8c7c78']]],['립',[['로즈핑크','#e8799a'],['쿨코랄','#f08a8a'],['체리핑크','#d9406a']]]],
+ fsl:'미니멀하지만 우아한 실루엣, 실버 주얼리, 레이스',
+ look:[['라벤더 셔츠 + 화이트 팬츠',['#c7b8ea','#f7f7fb']],['로즈핑크 니트 + 소라색 스커트',['#f2a7bd','#a9d6ef']],['페일그레이 재킷으로 단정하게',['#d9dbe0','#f7f7fb']]],
+ tip:['액세서리: 실버 목걸이, 작은 하트 귀걸이, 화이트 진주 핀','"소라 + 로즈 + 화이트"가 여름의 감성 조합이에요','톤온톤으로 맞추면 깔끔하고 세련돼 보여요']},
+autumn:{n:'가을냥',en:'Autumn Warm',ko:'가을웜',sc:'#f2cf9a',sbg:'light-dark(#fbf0e0,#33271b)',sa:'#c0562f',body:'#c98a55',d:'#8e5a33',eye:'#3d2a2e',
+ q:'시간이 지나도 변하지 않는 진짜 따뜻함',kw:['따뜻함','성숙함','클래식','깊이'],
+ desc:'단풍잎처럼 따뜻하고 깊은 고양이예요. 감각적이고 현실적이며, 조용히 무언가에 집중할 때 가장 빛나는 믿음직한 타입이에요.',
+ good:[['테라코타','#c8643c'],['머스타드','#d6a228'],['모카브라운','#7b5a44'],['올리브그린','#7d7f3a'],['카멜','#c19a6b'],['크림','#f3e6c8'],['로즈골드','#c98b6b'],['브론즈','#a87540']],
+ bad:[['차가운 블루','#4a7fd1'],['그레이','#9a9a9a'],['실버','#c0c4cc']],
+ avoid:'차가운 블루·그레이·실버 계열은 얼굴 톤을 탁하게 만들어요.',
+ mkl:'노을빛처럼 부드럽고 깊은 컬러가 포인트예요.',
+ mk:[['하이라이터',[['골드펄','#e2bd6b'],['샴페인','#efd9b0']]],['블러셔',[['코랄오렌지','#f08a5d'],['브론즈피치','#d89a72'],['어텀베이지','#c9a07e']]],['아이섀도',[['카멜','#c19a6b'],['코퍼','#b5653a'],['골드브라운','#a8793a'],['올리브','#7d7f3a']]],['립',[['브릭오렌지','#c4502e'],['카라멜브라운','#a2633a'],['테라코타핑크','#c9715e']]]],
+ fsl:'내추럴한 소재, 브라운 톤 가죽, 빈티지 주얼리',
+ look:[['올리브 트렌치코트 + 테라코타 머플러',['#7d7f3a','#c8643c']],['머스타드 니트 + 모카브라운 팬츠',['#d6a228','#7b5a44']],['베이지 셔츠 + 브라운 가죽 벨트',['#e3cfae','#7b5a44']]],
+ tip:['액세서리: 로즈골드 시계, 우드 브로치, 앰버 귀걸이','"머스타드 + 올리브 + 브라운"은 대지의 완벽한 조화예요','"크림 + 테라코타"로 부드러움을 더해 보세요']},
+winter:{n:'겨울냥',en:'Winter Cool',ko:'겨울쿨',sc:'#c9d4f2',sbg:'light-dark(#eef1fa,#1c2030)',sa:'#c0213f',body:'#34313c',d:'#211f27',eye:'#8fd3ff',
+ q:'밤하늘의 별은 절대 흔들리지 않아요',kw:['시크함','선명함','카리스마','대비감'],
+ desc:'차가운 공기 속 별빛처럼 선명하고 강렬한 고양이예요. 감정에 휘둘리지 않고 목표를 향해 달려가며, 단단한 결단력으로 모두를 이끌어요.',
+ good:[['블랙','#111111'],['퓨어화이트','#ffffff'],['루비레드','#b3122e'],['로얄블루','#1f3fa8'],['네이비','#1d2a4d'],['푸시아','#d6247a'],['실버','#c0c4cc'],['플래티넘','#e5e4e2']],
+ bad:[['오렌지','#ff8c2a'],['머스타드','#d6a228'],['베이지','#e3cfae']],
+ avoid:'따뜻한 오렌지·머스타드·베이지는 대비감을 지우고 탁해 보여요.',
+ mkl:'선명한 대비와 차가운 광채가 포인트예요.',
+ mk:[['하이라이터',[['실버펄','#dfe3ea'],['화이트펄','#f8f8fb']]],['블러셔',[['라이트 플럼','#b98aa8'],['쿨핑크','#e58fb0']]],['아이섀도',[['그레이','#8a8d94'],['네이비','#1d2a4d'],['플럼','#6b3a5c'],['실버펄','#c0c4cc']]],['립',[['쿨레드','#c4162a'],['버건디','#6d1f33'],['플럼','#7a2e5a'],['체리레드','#c8102e']]]],
+ fsl:'대조적인 색감, 구조적인 실루엣, 금속 장식',
+ look:[['블랙 코트 + 화이트 셔츠, 클래식의 정석',['#111111','#ffffff']],['로얄블루 블라우스 + 블랙 팬츠',['#1f3fa8','#111111']],['루비레드 원피스로 에너지 업',['#b3122e','#111111']]],
+ tip:['액세서리: 실버 체인, 플래티넘 이어링, 블랙 클러치','"블랙 + 화이트 + 레드"는 명암 대비의 카리스마예요','네이비를 섞으면 더 세련된 빛이 나요']}
+};
+const K=['spring','summer','autumn','winter'];
+const SW={spring:'#ffb59a',summer:'#c7b8ea',autumn:'#d6a228',winter:'#1f3fa8'};
+const Q=[
+['피부는 어떤 느낌에 가까워요?',['따뜻한 아이보리빛, 맑고 반짝이는 피부','핑크빛이 은은하게 도는 밝은 톤','노란기나 베이지가 강하고 따뜻한 톤','하얀 피부에 붉은기가 적고 대비가 강한 인상']],
+['햇빛 아래에서 얼굴이 어떻게 보여요?',['유리알처럼 투명하게 반짝여요','부드럽고 은은한 장밋빛이에요','금빛 광이 돌고 따뜻한 깊이감이 있어요','하얗고 살짝 차가운 인상이에요']],
+['자연 모발색은 어떤 편이에요?',['밝은 브라운이나 골드빛 브라운','부드러운 중간 톤의 흑갈색','깊이감 있는 다크브라운·레드브라운','흑발 또는 아주 짙은 브라운']],
+['눈동자 색과 느낌은?',['밝은 브라운, 경계가 또렷하고 반짝','그레이빛 갈색, 부드럽고 맑음','짙은 브라운, 따뜻하고 포근함','검정에 가까운 다크톤, 강렬하고 선명']],
+['사람들이 말하는 내 첫인상은?',['"햇살 같아! 생기 있고 귀여워"','"맑고 차분해, 부드러워"','"따뜻하고 성숙해 보여"','"시크하고 세련됐어"']],
+['어떤 색 옷이 제일 잘 받아요?',['아이보리, 코랄, 복숭아핑크, 라이트옐로','라일락, 베이비블루, 소프트핑크','머스타드, 카멜, 올리브, 와인','블랙, 네이비, 푸시아, 화이트']],
+['좋아하는 분위기를 고르자면?',['햇살, 복숭아, 피크닉','바람, 꽃향기, 섬세함','낙엽, 코코아, 클래식','별빛, 도시, 차가운 매력']]
+];
+
+function acc(k){
+ if(k==='spring')return '<g stroke="#3d2a2e" stroke-width="2.5">'+[[62,40,'#ffb3c7'],[82,30,'#fff1a8'],[100,27,'#ff9f80'],[118,30,'#a8e6cf'],[138,40,'#ffb3c7']].map(([x,y,c])=>`<g transform="translate(${x} ${y})"><circle r="6" cx="0" cy="-6" fill="${c}"/><circle r="6" cx="6" cy="0" fill="${c}"/><circle r="6" cx="0" cy="6" fill="${c}"/><circle r="6" cx="-6" cy="0" fill="${c}"/><circle r="4" fill="#ffd23f"/></g>`).join('')+'</g>';
+ if(k==='summer')return '<path d="M128 36c10-14 30-14 34 0-14 4-24 6-34 0zM128 36c-2-16 14-26 24-18" fill="#c7b8ea" stroke="#3d2a2e" stroke-width="2.5"/><circle cx="128" cy="36" r="6" fill="#f2a7bd" stroke="#3d2a2e" stroke-width="2.5"/><g fill="#a9d6ef" stroke="#3d2a2e" stroke-width="2"><circle cx="172" cy="62" r="7"/><circle cx="182" cy="44" r="4.5"/><circle cx="168" cy="30" r="3"/></g>';
+ if(k==='autumn')return '<path d="M60 46c10-26 70-30 84-6 2 6-6 8-14 6-20-6-44-6-62 4-6 2-10 0-8-4z" fill="#c8643c" stroke="#3d2a2e" stroke-width="3"/><circle cx="104" cy="22" r="5" fill="#c8643c" stroke="#3d2a2e" stroke-width="2.5"/><path d="M162 50l6-14 4 10 10-4-4 10 10 4-12 4 2 8-10-4-6 8z" fill="#d6a228" stroke="#3d2a2e" stroke-width="2.5" stroke-linejoin="round"/>';
+ return '<path d="M58 50c6-30 78-30 84 0z" fill="#ffffff" stroke="#120d10" stroke-width="3"/><path d="M58 50h84" stroke="#1f3fa8" stroke-width="8"/><circle cx="100" cy="16" r="9" fill="#fff" stroke="#120d10" stroke-width="3"/><g stroke="#8fd3ff" stroke-width="3" stroke-linecap="round" transform="translate(170 40)"><line x1="0" y1="-12" x2="0" y2="12"/><line x1="-10" y1="-6" x2="10" y2="6"/><line x1="-10" y1="6" x2="10" y2="-6"/></g>';
+}
+function cat(k,scarf){
+ const s=S[k],dark=k==='winter',out=dark?'#120d10':'#3d2a2e',mc=dark?'#fff':'#3d2a2e';
+ const sc=scarf||SW[k];
+ let pat='';
+ if(k==='spring')pat=`<path d="M90 50v12M100 48v14M110 50v12" stroke="${s.d}" stroke-width="5" stroke-linecap="round"/>`;
+ if(k==='autumn')pat=`<path d="M46 76c6-22 30-30 44-22-2 22-24 32-44 22z" fill="${s.d}"/>`;
+ if(k==='summer')pat=`<ellipse cx="132" cy="70" rx="16" ry="12" fill="${s.d}"/>`;
+ const eyes=dark
+  ?`<ellipse cx="76" cy="94" rx="8" ry="10" fill="${s.eye}"/><ellipse cx="124" cy="94" rx="8" ry="10" fill="${s.eye}"/><ellipse cx="76" cy="95" rx="3.5" ry="7" fill="#101018"/><ellipse cx="124" cy="95" rx="3.5" ry="7" fill="#101018"/><circle cx="79" cy="90" r="2.5" fill="#fff"/><circle cx="127" cy="90" r="2.5" fill="#fff"/>`
+  :`<ellipse cx="76" cy="94" rx="8" ry="10" fill="${s.eye}"/><ellipse cx="124" cy="94" rx="8" ry="10" fill="${s.eye}"/><circle cx="79" cy="90" r="3" fill="#fff"/><circle cx="127" cy="90" r="3" fill="#fff"/>`;
+ return `<svg viewBox="0 0 200 200" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="${s.n}">
+<path d="M146 170c34 0 40-30 30-50" stroke="${out}" stroke-width="22" fill="none" stroke-linecap="round"/><path d="M146 170c34 0 40-30 30-50" stroke="${s.body}" stroke-width="15" fill="none" stroke-linecap="round"/>
+<ellipse cx="100" cy="154" rx="54" ry="40" fill="${s.body}" stroke="${out}" stroke-width="4"/>
+<path d="M44 74L48 22l40 26zM156 74l-4-52-40 26z" fill="${s.body}" stroke="${out}" stroke-width="4" stroke-linejoin="round"/>
+<path d="M55 60l3-26 20 14zM145 60l-3-26-20 14z" fill="#ffadb5"/>
+<ellipse cx="100" cy="94" rx="64" ry="54" fill="${s.body}" stroke="${out}" stroke-width="4"/>
+${pat}${eyes}
+<ellipse cx="60" cy="114" rx="11" ry="7" fill="#ff8fa0" opacity=".55"/><ellipse cx="140" cy="114" rx="11" ry="7" fill="#ff8fa0" opacity=".55"/>
+<path d="M96 106h8l-4 5z" fill="#ff7f91"/><path d="M92 113q4 6 8 0q4 6 8 0" stroke="${mc}" stroke-width="3" fill="none" stroke-linecap="round"/>
+<path d="M50 104l-22-4M50 112l-22 4M150 104l22-4M150 112l22 4" stroke="${mc}" stroke-width="2.5" stroke-linecap="round" opacity=".7"/>
+<path class="scarf" d="M52 138q48 22 96 0l4 14q-52 24-104 0z" fill="${sc}" stroke="${out}" stroke-width="3.5" stroke-linejoin="round"/>
+<path class="scarf" d="M118 150l6 30 16-4-8-30z" fill="${sc}" stroke="${out}" stroke-width="3.5" stroke-linejoin="round"/>
+<ellipse cx="78" cy="190" rx="15" ry="9" fill="${s.body}" stroke="${out}" stroke-width="4"/><ellipse cx="122" cy="190" rx="15" ry="9" fill="${s.body}" stroke="${out}" stroke-width="4"/>
+${acc(k)}</svg>`;
+}
+const $=id=>document.getElementById(id);
+const show=id=>{document.querySelectorAll('.screen').forEach(s=>s.classList.toggle('on',s.id===id));scrollTo(0,0)};
+$('quad').innerHTML=K.map(k=>`<div style="background:${S[k].sc}"><i>${S[k].ko}</i>${cat(k)}</div>`).join('');
+$('bar').innerHTML=Q.map(()=>'<i></i>').join('');
+
+let i=0,picks=[];
+function renderQ(){
+ [...$('bar').children].forEach((b,j)=>b.classList.toggle('on',j<i));
+ $('qnum').textContent=`${i+1} / ${Q.length}`;
+ $('back').style.visibility=i?'visible':'hidden';
+ $('qtext').textContent=Q[i][0];
+ $('opts').innerHTML=Q[i][1].map((o,j)=>`<button class="opt" data-j="${j}"><i style="background:${SW[K[j]]}"></i>${o}</button>`).join('');
+ const c=$('qcard');c.classList.remove('fade');void c.offsetWidth;c.classList.add('fade');
+}
+$('opts').addEventListener('click',e=>{const b=e.target.closest('.opt');if(!b)return;picks[i]=K[+b.dataset.j];if(++i<Q.length)renderQ();else finish()});
+$('back').onclick=()=>{if(i>0){i--;renderQ()}};
+const restart=()=>{i=0;picks=[];renderQ();show('quiz')};
+$('start').onclick=restart;$('again').onclick=restart;
+
+let cur='spring',cnt=null;
+function finish(){
+ cnt={spring:0,summer:0,autumn:0,winter:0};let best=null;
+ picks.forEach(k=>{cnt[k]++;if(!best||cnt[k]>=cnt[best])best=k});
+ show('wait');setTimeout(()=>{renderR(best);show('result')},1500);
+}
+// ▼ 추천템: url에 쿠팡 파트너스 링크를 넣으면 버튼이 켜져요. 비어 있으면 '링크 준비 중'으로 보여요.
+const PICKS={
+spring:[{t:'립',n:'코랄핑크 글로우 틴트',c:'#ff7f7f',w:'촉촉한 코랄핑크로 맑은 피부를 더 생기 있게',url:''},{t:'블러셔',n:'복숭아빛 크림 블러셔',c:'#ffb3a0',w:'볼 중앙에 톡톡, 햇살 받은 듯한 혈색',url:''},{t:'아이섀도',n:'코랄·살구 펄 팔레트',c:'#f3c9a8',w:'코랄 + 라이트브라운으로 화사한 눈매',url:''},{t:'하이라이터',n:'샴페인골드 하이라이터',c:'#efd9b0',w:'광대 위 한 번으로 윤기 반짝',url:''}],
+summer:[{t:'립',n:'로즈핑크 벨벳 틴트',c:'#e8799a',w:'은은한 장밋빛으로 차분하고 우아하게',url:''},{t:'블러셔',n:'라벤더 핑크 블러셔',c:'#d9a7c7',w:'쿨톤 피부를 맑고 투명하게',url:''},{t:'아이섀도',n:'모브·그레이브라운 팔레트',c:'#b48aa6',w:'부드럽고 그윽한 여름빛 눈매',url:''},{t:'하이라이터',n:'실버 오팔 하이라이터',c:'#e6e8f0',w:'차갑고 맑은 물광 표현',url:''}],
+autumn:[{t:'립',n:'브릭 오렌지 매트 립',c:'#c4502e',w:'깊고 따뜻한 가을 무드 완성',url:''},{t:'블러셔',n:'브론즈 피치 블러셔',c:'#d89a72',w:'노을빛처럼 자연스러운 음영',url:''},{t:'아이섀도',n:'카멜·코퍼 브라운 팔레트',c:'#b5653a',w:'따뜻한 깊이감이 있는 눈매',url:''},{t:'하이라이터',n:'골드펄 하이라이터',c:'#e2bd6b',w:'금빛 광으로 고급스럽게',url:''}],
+winter:[{t:'립',n:'쿨레드 벨벳 립',c:'#c4162a',w:'선명한 대비로 시크한 인상',url:''},{t:'블러셔',n:'쿨핑크 블러셔',c:'#e58fb0',w:'창백해 보이지 않게 맑은 혈색',url:''},{t:'아이섀도',n:'플럼·차콜 팔레트',c:'#6b3a5c',w:'또렷하고 강렬한 눈매',url:''},{t:'하이라이터',n:'화이트펄 하이라이터',c:'#f8f8fb',w:'별빛 같은 차가운 광채',url:''}]
+};
+const ICON={'립':c=>`<svg viewBox="0 0 60 80"><rect x="18" y="40" width="24" height="36" rx="4" fill="#fff" stroke="#3d2a2e" stroke-width="3"/><path d="M21 40V22l18-10v28z" fill="${c}" stroke="#3d2a2e" stroke-width="3" stroke-linejoin="round"/></svg>`,
+'블러셔':c=>`<svg viewBox="0 0 80 80"><circle cx="40" cy="40" r="32" fill="#fff" stroke="#3d2a2e" stroke-width="3"/><circle cx="40" cy="40" r="22" fill="${c}" stroke="#3d2a2e" stroke-width="2"/><path d="M30 34q10-8 20 0" stroke="#fff" stroke-width="3" fill="none" opacity=".7"/></svg>`,
+'아이섀도':c=>`<svg viewBox="0 0 100 80"><rect x="6" y="14" width="88" height="52" rx="10" fill="#fff" stroke="#3d2a2e" stroke-width="3"/><circle cx="30" cy="40" r="14" fill="${c}" stroke="#3d2a2e" stroke-width="2"/><circle cx="70" cy="40" r="14" fill="${c}" opacity=".55" stroke="#3d2a2e" stroke-width="2"/></svg>`,
+'하이라이터':c=>`<svg viewBox="0 0 80 80"><rect x="10" y="10" width="60" height="60" rx="14" fill="#fff" stroke="#3d2a2e" stroke-width="3"/><rect x="20" y="20" width="40" height="40" rx="8" fill="${c}" stroke="#3d2a2e" stroke-width="2"/><path d="M48 26l2 6 6 2-6 2-2 6-2-6-6-2 6-2z" fill="#fff"/></svg>`};
+const esc=v=>String(v).replace(/[&<>"']/g,m=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[m]));
+function renderPicks(k){
+ $('pkline').textContent=`${S[k].n}의 퍼스널컬러에 맞춰 고른 메이크업 아이템이에요`;
+ $('pick').innerHTML=PICKS[k].map(p=>`<article><div class="thumb">${ICON[p.t](p.c)}</div><small>${p.t}</small><b class="j">${p.n}</b><p>${p.w}</p>${p.url?`<a href="${esc(p.url)}" target="_blank" rel="noopener sponsored">최저가 보러 가기</a>`:'<span class="soon">링크 준비 중</span>'}</article>`).join('');
+}
+const chip=([n,c])=>`<span><i style="background:${c}"></i>${n}</span>`;
+function setTry(n,c,ok){
+ const s=S[cur];
+ $('try').innerHTML=`${cat(cur,c)}<div><b class="j">${n}</b>${ok?`${s.n}에게 잘 어울리는 색이에요. 얼굴 가까이에 두면 안색이 환해져요.`:`${s.n}에게는 조금 어려운 색이에요. 얼굴에서 먼 하의나 가방으로 활용해 보세요.`}</div>`;
+ document.querySelectorAll('.sw button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.c===c&&b.dataset.n===n));
+}
+function renderR(k){
+ cur=k;const s=S[k],r=document.getElementById('result');
+ r.style.setProperty('--sc',s.sc);r.style.setProperty('--sbg',s.sbg);r.style.setProperty('--sa',s.sa);
+ const tot=cnt?Object.values(cnt).reduce((a,b)=>a+b,0):0;
+ const mix=tot?`<div class="mix">${K.map(x=>`<div><b class="j">${S[x].ko}</b><p><i style="width:${cnt[x]/tot*100}%;background:${SW[x]}"></i></p><em>${Math.round(cnt[x]/tot*100)}%</em></div>`).join('')}</div>`:'';
+ $('rhero').innerHTML=`<div class="rpic">${cat(k)}<small>${s.en}</small></div><div class="rtxt"><small>나의 퍼스널컬러 고양이는</small><h2>${s.n}<span>${s.ko}</span></h2><q>${s.q}</q><p style="margin:0">${s.desc}</p><div class="kw">${s.kw.map(w=>`<span>#${w}</span>`).join('')}</div>${mix}</div>`;
+ const sw=(a,ok)=>a.map(([n,c])=>`<button data-n="${n}" data-c="${c}" data-ok="${ok?1:''}"><i style="background:${c}"></i>${n}</button>`).join('');
+ $('good').innerHTML=sw(s.good,1);$('bad').innerHTML=sw(s.bad,0);$('avoidtx').textContent=s.avoid;
+ setTry(s.good[0][0],s.good[0][1],1);
+ $('mkline').textContent=s.mkl;
+ $('mk').innerHTML=s.mk.map(([t,a])=>`<div class="row"><b class="j">${t}</b><div class="chips">${a.map(chip).join('')}</div></div>`).join('');
+ renderPicks(k);
+ $('fsline').textContent=s.fsl;
+ $('look').innerHTML=s.look.map(([t,cs])=>`<li><span>${cs.map(c=>`<i style="background:${c}"></i>`).join('')}</span>${t}</li>`).join('');
+ $('tip').innerHTML=s.tip.map(t=>`<p>✦ ${t}</p>`).join('');
+ $('others').innerHTML=K.map(x=>`<button data-k="${x}" style="background:${S[x].sc};color:#3d2a2e" ${x===k?'aria-current="true"':''}>${cat(x)}${S[x].n}</button>`).join('');
+ $('shot').hidden=true;
+}
+document.addEventListener('click',e=>{
+ const b=e.target.closest('.sw button');if(b)setTry(b.dataset.n,b.dataset.c,!!b.dataset.ok);
+ const o=e.target.closest('.others button');if(o){renderR(o.dataset.k);$('rhero').scrollIntoView({behavior:'smooth'})}
+});
+
+function toast(m){const t=$('toast');t.textContent=m;t.classList.add('on');clearTimeout(toast.h);toast.h=setTimeout(()=>t.classList.remove('on'),1800)}
+$('copy').onclick=async()=>{
+ const s=S[cur];
+ const txt=`퍼스널컬러 고양이 테스트 결과\n나는 「${s.n}」 ${s.ko} (${s.en})\n"${s.q}"\n찰떡 컬러: ${s.good.slice(0,4).map(g=>g[0]).join(', ')}\n#${s.kw.join(' #')}\n— 테스트 놀이터`;
+ try{await navigator.clipboard.writeText(txt);toast('결과를 복사했어요!')}catch(e){toast('복사할 수 없어요. 다시 시도해 주세요')}
+};
+$('mkcard').onclick=async()=>{
+ const s=S[cur],W=1080,H=1350,cv=document.createElement('canvas');cv.width=W;cv.height=H;const x=cv.getContext('2d');
+ try{await document.fonts.load('60px Jua');await document.fonts.load('30px "Gowun Dodum"')}catch(e){}
+ x.fillStyle='#fffdfb';x.fillRect(0,0,W,H);
+ x.fillStyle=s.sc;x.beginPath();x.roundRect(50,50,W-100,H-100,64);x.fill();x.lineWidth=8;x.strokeStyle='#3d2a2e';x.stroke();
+ x.textAlign='center';x.fillStyle='#86686d';x.font='42px Jua';x.fillText('나의 퍼스널컬러 고양이는',W/2,160);
+ const img=new Image();img.src='data:image/svg+xml;charset=utf-8,'+encodeURIComponent(cat(cur));await img.decode().catch(()=>{});
+ x.fillStyle='rgba(255,255,255,.6)';x.beginPath();x.arc(W/2,430,240,0,7);x.fill();
+ x.drawImage(img,W/2-250,180,500,500);
+ x.fillStyle='#3d2a2e';x.font='120px Jua';x.fillText(s.n,W/2,815);
+ x.font='42px Jua';x.fillStyle=s.sa;x.fillText(`${s.ko} · ${s.en}`,W/2,880);
+ x.font='36px "Gowun Dodum"';x.fillStyle='#3d2a2e';x.fillText(`"${s.q}"`,W/2,950);
+ const g=s.good.slice(0,6),gap=140,sx=W/2-gap*(g.length-1)/2;
+ g.forEach(([n,c],j)=>{const cx=sx+j*gap;x.beginPath();x.arc(cx,1060,50,0,7);x.fillStyle=c;x.fill();x.lineWidth=5;x.strokeStyle='#3d2a2e';x.stroke();x.fillStyle='#3d2a2e';x.font='26px "Gowun Dodum"';x.fillText(n,cx,1150)});
+ x.font='32px Jua';x.fillStyle='#86686d';x.fillText('테스트 놀이터',W/2,1245);
+ $('shotimg').src=cv.toDataURL('image/png');$('shot').hidden=false;$('shot').scrollIntoView({behavior:'smooth'});
+};
+const h=location.hash.slice(1);if(S[h]){renderR(h);show('result')}
+}
+</script>
+</body>
+</html>

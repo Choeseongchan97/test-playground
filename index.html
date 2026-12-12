@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>테스트 놀이터 | 재미로 보는 심리·취향 테스트</title>
+<meta name="description" content="고양이 성격 테스트, 퍼스널컬러 테스트 등 1분이면 끝나는 귀여운 심리·취향 테스트 모음.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Jua&family=Gowun+Dodum&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#fff3c9,#231a10);--ink:light-dark(#3b2a19,#fcefd4);--soft:light-dark(#7a6248,#cdb894);--card:light-dark(#fffdf5,#322617);--line:light-dark(#3b2a19,#fcefd4)}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.6 "Gowun Dodum",system-ui,sans-serif}
+h1,h2,b{font-family:Jua,sans-serif;font-weight:400;line-height:1.1;margin:0}
+.wrap{max-width:1000px;margin:0 auto;padding:20px}
+header{text-align:center;padding:30px 0 10px}
+header h1{font-size:clamp(40px,9vw,60px)}
+header p{color:var(--soft);margin:10px 0 0}
+.sun{width:84px;height:84px;margin:0 auto 14px;border-radius:50%;background:#ffc83a;border:4px solid var(--line);box-shadow:0 0 0 12px #ffe08a}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:18px;margin-top:30px}
+.card{display:block;text-decoration:none;color:inherit;background:var(--card);border:3px solid var(--line);border-radius:28px;overflow:hidden;box-shadow:0 6px 0 var(--line);transition:transform .15s}
+.card:hover{transform:translateY(-4px)}
+.card .pic{height:170px;display:grid;place-items:center}
+.card .pic svg{height:140px}
+.card div.t{padding:16px 18px 20px}.card b{font-size:24px;display:block}.card p{margin:6px 0 0;color:var(--soft);font-size:15px}
+.soon{opacity:.6;box-shadow:none;border-style:dashed}
+footer{text-align:center;color:var(--soft);font-size:14px;padding:40px 0 20px}footer a{color:inherit}
+@media (prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+</head>
+<body>
+<div class="wrap">
+<header><div class="sun"></div><h1>테스트 놀이터</h1><p>1분이면 끝나는 귀여운 심리·취향 테스트</p></header>
+<div class="grid" id="grid"></div>
+<footer>재미로 즐기는 테스트예요 · <a href="privacy.html">개인정보처리방침</a></footer>
+</div>
+<script>
+{
+const face=(b,ear,acc)=>`<svg viewBox="0 0 200 170" xmlns="http://www.w3.org/2000/svg"><path d="M44 80L48 26l40 26zM156 80l-4-54-40 26z" fill="${b}" stroke="#3b2a19" stroke-width="4" stroke-linejoin="round"/><path d="M55 66l3-26 20 14zM145 66l-3-26-20 14z" fill="${ear}"/><ellipse cx="100" cy="100" rx="66" ry="56" fill="${b}" stroke="#3b2a19" stroke-width="4"/><ellipse cx="76" cy="100" rx="8" ry="10" fill="#3b2a19"/><ellipse cx="124" cy="100" rx="8" ry="10" fill="#3b2a19"/><circle cx="79" cy="96" r="3" fill="#fff"/><circle cx="127" cy="96" r="3" fill="#fff"/><ellipse cx="58" cy="120" rx="11" ry="7" fill="#ff8fa0" opacity=".55"/><ellipse cx="142" cy="120" rx="11" ry="7" fill="#ff8fa0" opacity=".55"/><path d="M96 112h8l-4 5z" fill="#ff7f91"/><path d="M92 119q4 6 8 0q4 6 8 0" stroke="#3b2a19" stroke-width="3" fill="none" stroke-linecap="round"/>${acc}</svg>`;
+const T=[
+{h:'cat/',n:'나는 어떤 고양이일까?',d:'질문 8개로 찾는 나와 닮은 고양이',bg:'#ffe39a',svg:face('#ffb84d','#ffadb5','<circle cx="164" cy="34" r="14" fill="#ffd23f" stroke="#3b2a19" stroke-width="3"/>')},
+{h:'color/',n:'퍼스널컬러 고양이 테스트',d:'봄웜·여름쿨·가을웜·겨울쿨, 찰떡 컬러 찾기',bg:'linear-gradient(90deg,#ffd9c4 0 25%,#dcd6f5 25% 50%,#f2cf9a 50% 75%,#c9d4f2 75%)',svg:face('#fbf8ff','#ffadb5','<path d="M52 144q48 22 96 0l4 14q-52 24-104 0z" fill="#c7b8ea" stroke="#3b2a19" stroke-width="3.5"/>')},
+{h:'',n:'곧 새 테스트가 나와요',d:'인테리어 취향, 향기 취향 테스트 준비 중',bg:'#eee3d0',svg:face('#d9cfc2','#f2c9cf','')}
+];
+document.getElementById('grid').innerHTML=T.map(t=>`<a class="card${t.h?'':' soon'}" ${t.h?`href="${t.h}"`:'aria-disabled="true"'}><div class="pic" style="background:${t.bg}">${t.svg}</div><div class="t"><b>${t.n}</b><p>${t.d}</p></div></a>`).join('');
+}
+</script>
+</body>
+</html>
