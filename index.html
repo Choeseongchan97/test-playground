@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>테스트 놀이터 | 재미로 보는 심리·취향 테스트</title>
-<meta name="description" content="고양이 성격 테스트, 퍼스널컬러 테스트 등 1분이면 끝나는 귀여운 심리·취향 테스트 모음.">
+<meta name="description" content="고양이·강아지 성격 테스트, 퍼스널컬러, 인테리어·향수·보석·여행지 취향 테스트 등 1분이면 끝나는 귀여운 심리·취향 테스트 모음.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Jua&family=Gowun+Dodum&display=swap" rel="stylesheet">
 <style>
@@ -40,7 +40,13 @@ const face=(b,ear,acc)=>`<svg viewBox="0 0 200 170" xmlns="http://www.w3.org/200
 const T=[
 {h:'cat/',n:'나는 어떤 고양이일까?',d:'질문 8개로 찾는 나와 닮은 고양이',bg:'#ffe39a',svg:face('#ffb84d','#ffadb5','<circle cx="164" cy="34" r="14" fill="#ffd23f" stroke="#3b2a19" stroke-width="3"/>')},
 {h:'color/',n:'퍼스널컬러 고양이 테스트',d:'봄웜·여름쿨·가을웜·겨울쿨, 찰떡 컬러 찾기',bg:'linear-gradient(90deg,#ffd9c4 0 25%,#dcd6f5 25% 50%,#f2cf9a 50% 75%,#c9d4f2 75%)',svg:face('#fbf8ff','#ffadb5','<path d="M52 144q48 22 96 0l4 14q-52 24-104 0z" fill="#c7b8ea" stroke="#3b2a19" stroke-width="3.5"/>')},
-{h:'',n:'곧 새 테스트가 나와요',d:'인테리어 취향, 향기 취향 테스트 준비 중',bg:'#eee3d0',svg:face('#d9cfc2','#f2c9cf','')}
+{h:'breed/',n:'나와 닮은 고양이 품종',d:'러시안블루부터 노르웨이숲까지 12가지',bg:'#dfe7f0',svg:face('#8fa3b8','#ffadb5','')},
+{h:'dog/',n:'나와 닮은 강아지 테스트',d:'골든리트리버부터 바셋하운드까지 12가지',bg:'#fff0c4',svg:face('#f2c27a','#e0a24e','')},
+{h:'interior/',n:'인테리어 취향 테스트',d:'내 마음이 머무는 공간 스타일 찾기',bg:'#f8dcc6',svg:face('#f2c9a6','#ffadb5','<circle cx="164" cy="34" r="16" fill="#c8643c" stroke="#3b2a19" stroke-width="3"/>')},
+{h:'perfume/',n:'향수 취향 테스트',d:'나에게 어울리는 향 계열 12가지',bg:'#ffe2ea',svg:face('#fbd6de','#ffadb5','<circle cx="164" cy="34" r="16" fill="#e8799a" stroke="#3b2a19" stroke-width="3"/>')},
+{h:'gem/',n:'보석 성향 테스트',d:'내 영혼을 닮은 보석 찾기',bg:'#ebe0fb',svg:face('#d9c8f2','#ffadb5','<circle cx="164" cy="34" r="16" fill="#8a5cc8" stroke="#3b2a19" stroke-width="3"/>')},
+{h:'travel/',n:'여행지 취향 테스트',d:'지금 나에게 어울리는 여행지 12곳',bg:'#dcf0fb',svg:face('#bfe3f5','#ffadb5','<circle cx="164" cy="34" r="16" fill="#2f8fbf" stroke="#3b2a19" stroke-width="3"/>')},
+{h:'',n:'새 테스트 준비 중',d:'꽃, 음악, 여행 스타일 테스트가 곧 나와요',bg:'#eee3d0',svg:face('#d9cfc2','#f2c9cf','')}
 ];
 document.getElementById('grid').innerHTML=T.map(t=>`<a class="card${t.h?'':' soon'}" ${t.h?`href="${t.h}"`:'aria-disabled="true"'}><div class="pic" style="background:${t.bg}">${t.svg}</div><div class="t"><b>${t.n}</b><p>${t.d}</p></div></a>`).join('');
 }

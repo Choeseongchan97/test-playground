@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://choeseongchan97.github.io/test-playground/sitemap.xml
