@@ -21,7 +21,11 @@ const ALL=[
 ['nail','네일 테스트','내 손끝에 어울리는 네일'],
 ['fashion','패션 스타일 테스트','12가지 스타일 중 나는?'],
 ['body','골격 진단 테스트','웨이브·스트레이트·내추럴'],
-['cafe','카페 메뉴 테스트','나를 닮은 커피 한 잔']
+['cafe','카페 메뉴 테스트','나를 닮은 커피 한 잔'],
+['skin','피부 타입 테스트','건성·지성·복합성·수부지·민감성'],
+['animal','동물상 테스트','강아지상? 고양이상? 여우상?'],
+['ideal','이상형 테스트','내가 끌리는 사람은?'],
+['friend','우정 스타일 테스트','친구들 사이에서 나는?']
 ];
 const T=window.TEST, R=T.results, RK=Object.fromEntries(R.map(r=>[r.k,r]));
 const $=id=>document.getElementById(id);
