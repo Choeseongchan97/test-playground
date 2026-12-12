@@ -34,7 +34,8 @@ const ALL=[
 ['work','직장인 유형 테스트','회사에서 나는 어떤 동료?'],
 ['pet','반려동물 궁합 테스트','나와 찰떡인 반려동물'],
 ['money','소비 성향 테스트','내 통장을 지배하는 성향'],
-['season','계절 테스트','나는 어떤 계절을 닮았을까?']
+['season','계절 테스트','나는 어떤 계절을 닮았을까?'],
+['zodiac','별자리 성격 테스트','생일로 보는 나의 성격']
 ];
 const T=window.TEST, R=T.results, RK=Object.fromEntries(R.map(r=>[r.k,r]));
 const $=id=>document.getElementById(id);
@@ -95,7 +96,7 @@ function renderQ(){
  $('back').style.visibility=i?'visible':'hidden';
  $('peek').innerHTML=chr(R[(i*5)%R.length]);
  $('qtext').textContent=q;
- $('opts').innerHTML=os.map((o,j)=>`<button class="opt" data-j="${j}"><b>${'ABCDE'[j]}</b>${esc(o[0])}</button>`).join('');
+ $('opts').innerHTML=os.map((o,j)=>`<button class="opt" data-j="${j}"><b>${os.length>5?j+1:'ABCDE'[j]}</b>${esc(o[0])}</button>`).join('');
  const c=$('qcard');c.classList.remove('fade');void c.offsetWidth;c.classList.add('fade');
 }
 $('opts').addEventListener('click',e=>{const b=e.target.closest('.opt');if(!b)return;picks[i]=T.qs[i][1][+b.dataset.j][1];if(++i<T.qs.length)renderQ();else finish()});
