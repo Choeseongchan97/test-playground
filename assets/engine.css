@@ -71,3 +71,4 @@ button:focus-visible,a:focus-visible{outline:3px solid var(--acc);outline-offset
 .pick a,.pick span.soon{display:grid;place-items:center;min-height:46px;border-radius:999px;border:2.5px solid var(--line);font-family:Jua;font-size:16px;text-decoration:none;color:#fff;background:var(--acc)}
 .pick span.soon{background:var(--bg);color:var(--soft);border-style:dashed}
 .disc{font-size:13px;color:var(--soft);margin-top:12px;text-align:center}
+.preview{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:10px;margin-top:14px}.preview div{background:var(--card);border:2px solid var(--line);border-radius:16px;padding:10px 12px}.preview b{font-size:17px;display:block}.preview span{font-size:13px;color:var(--soft)}

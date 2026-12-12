@@ -77,7 +77,8 @@ document.body.innerHTML=`
 <section class="screen on" id="home"><div class="top"><a href="../">테스트 놀이터</a><span>${esc(T.tag)}</span></div>
 <div class="hero"><div class="stage">${T.cover.map(k=>`<div>${chr(RK[k])}</div>`).join('')}</div>
 <h1>${T.h1}</h1><p>${esc(T.intro)}</p><button class="btn" id="start">테스트 시작하기</button>
-<div class="meta"><span>질문 ${T.qs.length}개</span><span>결과 ${R.length}가지</span><span>약 1분</span></div></div></section>
+<div class="meta"><span>질문 ${T.qs.length}개</span><span>결과 ${R.length}가지</span><span>약 1분</span></div></div>
+<div class="res"><div class="sec"><h3>나올 수 있는 결과 ${R.length}가지</h3><div class="preview">${R.map(r=>`<div><b class="j">${esc(r.n)}</b><span>${esc(r.sub||r.kw.join(' · '))}</span></div>`).join('')}</div><p class="fine">${esc(T.desc||'')}</p></div></div></section>
 <section class="screen" id="quiz"><div class="quiz"><div class="bar" id="bar">${T.qs.map(()=>'<i></i>').join('')}</div>
 <div class="qhead"><button id="back">← 이전</button><span id="qnum"></span></div><div class="peek" id="peek"></div>
 <div class="qcard" id="qcard"><h2 id="qtext"></h2><div class="opts" id="opts"></div></div></div></section>
